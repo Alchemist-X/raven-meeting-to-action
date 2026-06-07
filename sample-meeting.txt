@@ -1,0 +1,68 @@
+Q3 Product Planning Meeting
+Date: June 5, 2026
+Attendees: Sarah (PM), Marcus (Eng Lead), Priya (Design), Tom (QA), Dana (Marketing)
+
+---
+
+Sarah: Alright, let's get started. We have a lot to cover today. The main goal is to finalize
+the Q3 roadmap and assign owners for each initiative.
+
+Marcus: Before we dive in, I want to flag that the authentication service refactor is still
+not done. We ran into some unexpected complexity with the token rotation logic.
+
+Sarah: Understood. We need to prioritize that — it's blocking the mobile team. @Marcus, can
+you get that wrapped up by June 20th?
+
+Marcus: Yes, I can do that. I'll need Priya to sign off on the new login flow designs first though.
+
+Priya: I can get those designs done by end of this week, no problem. I'll send them over for
+review by Friday June 9th.
+
+Sarah: Perfect. Let's also talk about the new onboarding flow. Priya, what's the status there?
+
+Priya: The wireframes are done. We decided to go with the three-step wizard pattern rather than
+the long-form approach — the user research was pretty clear on that.
+
+Tom: I need to write the E2E test suite for the onboarding flow once the designs are final.
+I'll target completing the test suite by June 25th.
+
+Dana: Marketing needs the onboarding flow live by July 10th for the summer campaign launch.
+That's a hard deadline.
+
+Sarah: Noted. We've agreed that July 10th is the go-live target for onboarding v2.
+
+Marcus: TODO: I should also set up the staging environment for the QA team. That's been on
+the backlog too long. I'll have it ready by June 15th.
+
+Tom: Thanks Marcus, that will unblock a lot of our testing work.
+
+Sarah: Okay, what about the analytics dashboard? Dana, you had some requirements to share.
+
+Dana: Right. Marketing needs event tracking for the onboarding funnel — specifically drop-off
+points. We'll need engineering to add at least four new analytics events.
+
+Marcus: @Dana, write up the event spec and share it with me by June 12th. I'll implement
+the tracking once I have the spec.
+
+Dana: Will do. I'll also need to follow up with the data team to make sure our Amplitude
+integration is still healthy — there were some data gaps last week.
+
+Sarah: AI: Dana to follow up with data team on Amplitude gaps by June 10th.
+
+Priya: One more thing — we should update the design system documentation. It's really out
+of date and causing confusion for new contractors.
+
+Sarah: Agreed. Priya, can you own that? Let's say July 1st for a first pass.
+
+Priya: Sure, I'll take that on. We decided to use Notion for the design system docs going
+forward, by the way — no more scattered Figma comments.
+
+Tom: I also need to schedule a security review for the new auth service before it goes to
+production. I'll reach out to the security team next week.
+
+Sarah: Great. Let's wrap up. To summarize the decisions we made today:
+- We're going with the three-step wizard for onboarding
+- July 10th is the hard go-live date for onboarding v2
+- Notion is our new home for design system documentation
+
+Any final items? No? Great, talk soon everyone.
