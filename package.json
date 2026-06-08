@@ -1,0 +1,41 @@
+{
+  "name": "raven-meeting-to-action",
+  "version": "1.0.0",
+  "description": "Turn meeting transcripts into a summary, decisions, and owned action items — offline rule-based engine with an optional LLM path.",
+  "type": "module",
+  "bin": {
+    "raven": "raven.js"
+  },
+  "main": "raven.js",
+  "exports": {
+    ".": "./raven.js",
+    "./rules-extractor": "./lib/rules-extractor.js",
+    "./date-resolver": "./lib/date-resolver.js"
+  },
+  "files": [
+    "raven.js",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "eval": "node eval/eval.mjs",
+    "start": "node raven.js"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "keywords": [
+    "meeting",
+    "notes",
+    "transcript",
+    "action-items",
+    "summary",
+    "cli",
+    "llm"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

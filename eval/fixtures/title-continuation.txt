@@ -1,0 +1,4 @@
+Weekly Standup Notes
+Marcus will update the API docs by Friday.
+@Dana to review the new design.
+Priya will own the data migration.

@@ -1,0 +1,21 @@
+Q3 Platform Sync Meeting
+Date: June 8, 2026
+Attendees: Sarah (PM), Marcus (Eng Lead), Dana (Design), Priya (Data), Tom (QA)
+
+---
+
+Sarah: Welcome everyone. Let's lock in owners for the remaining Q3 work and wrap quickly.
+
+Marcus will update the API docs by Friday.
+
+@Dana to review the new design.
+
+Sarah: Priya, can you own the data migration?
+
+Priya: Sure, I'll take that on.
+
+Marcus: No problem, that works for me.
+
+Sarah: We agreed to go with Postgres.
+
+Sarah: Great, that's everything. Talk soon.

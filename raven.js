@@ -10,11 +10,79 @@
 //   cat notes.txt | node raven.js [flags]
 // ---------------------------------------------------------------------------
 
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
-import { resolve, extname, basename } from 'node:path';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { resolve, extname, basename, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { extract as rulesExtract } from './lib/rules-extractor.js';
 import { extract as llmExtract }   from './lib/llm-extractor.js';
 import { renderTerminal, renderMarkdown, renderJson, renderHtml } from './lib/renderer.js';
+
+// ── Environment loading ─────────────────────────────────────────────────────
+// Load a repo-root `.env` so users can keep their API key in a file (as the
+// README documents) without exporting it into their shell. The shell env still
+// wins — `loadEnvFile` only fills in keys that are not already set.
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+const loadDotEnv = () => {
+  // Prefer the repo-root .env (next to this file); fall back to cwd.
+  const candidates = [resolve(__dirname, '.env'), resolve(process.cwd(), '.env')];
+  for (const path of candidates) {
+    if (!existsSync(path)) continue;
+    try {
+      process.loadEnvFile(path);
+    } catch (error) {
+      // Never let a malformed .env crash the tool — just warn and continue.
+      process.stderr.write(`[raven] Warning: could not load ${path}: ${error.message}\n`);
+    }
+    return; // only the first existing .env is loaded
+  }
+};
+
+// ── Usage / help ────────────────────────────────────────────────────────────
+
+const USAGE = `Usage: raven [file...] [options]
+
+Turn meeting transcripts into a summary, decisions, and owned action items.
+
+Input:
+  file...                 One or more transcript files (.txt / .md) or directories.
+                          With no file, raven reads the transcript from stdin.
+
+Output formats (combine freely):
+  --json                  Emit the analysis as JSON on stdout.
+  --html <out.html>       Write a self-contained HTML report.
+  --md <out.md>           Write a Markdown report.
+  (default)               Colourised terminal report on stdout.
+
+Engine:
+  --engine <mode>         auto (default) | llm | rules
+                          auto  — use the LLM if a key is set, else rules.
+                          llm   — force the LLM (falls back to rules on failure).
+                          rules — offline rule-based extractor (no API key).
+
+Filtering & dates:
+  --assignee <Name>       Only show action items owned by <Name>.
+  --date <YYYY-MM-DD>     Reference date for resolving relative deadlines.
+
+Other:
+  -h, --help              Show this help and exit.
+
+API key (for --engine llm / auto):
+  Set ANTHROPIC_API_KEY or OPENAI_API_KEY in your shell, or put it in a
+  repo-root .env file (see .env.example). The .env file is loaded automatically.
+
+Examples:
+  raven notes.txt
+  raven notes.txt --json
+  raven notes.txt --html report.html --md report.md
+  cat notes.txt | raven --engine rules
+  npx raven-meeting-to-action notes.txt
+`;
+
+const printUsage = () => {
+  process.stdout.write(USAGE);
+};
 
 // ── Argument parsing ──────────────────────────────────────────────────────
 
@@ -224,6 +292,16 @@ const processOne = async (transcript, flags, label = null) => {
 
 const main = async () => {
   try {
+    // Help is handled before anything else so it never blocks on stdin.
+    const rawArgs = process.argv.slice(2);
+    if (rawArgs.includes('--help') || rawArgs.includes('-h')) {
+      printUsage();
+      process.exit(0);
+    }
+
+    // Load .env before parsing so the engine selection sees any keys it provides.
+    loadDotEnv();
+
     const flags = parseArgs(process.argv);
 
     if (flags.files.length === 0) {
